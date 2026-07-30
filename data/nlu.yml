@@ -1,0 +1,391 @@
+version: "3.1"
+
+
+nlu:
+- intent: ask_classroom
+  examples: |
+    - [혼성모드회로설계및실습](subject) 수업 어디서 해?
+    - [프로덕션디자인&테크놀로지1](subject) 어디 강의실이야?
+    - [개별연구(CSC 딥러닝 기반 생성 모델의 문화적 인식 향상 방법론 연구)](subject) 수업 어디서 해?
+    - 수업 [데이터랭글링](subject) 어디서 들어?
+    - [수질환경학](subject) 강의실 어디야?
+    - [설치미술연구1](subject) 수업은 몇 호에서 해?
+    - [평생교육프로그램개발론](subject) 수업은 몇 호에서 해?
+    - [소설창작입문1](subject) 수업 어디서 해?
+    - [회계감사특강](subject) 수업 강의실 좀 알려줘
+    - 어디서 [크리에이티브입문](subject) 수업 듣지?
+    - [개별연구(CSC 웹기반 시큐어코딩 교육을 위한 보안약점 시나리오 연구)](subject) 강의는 어디서 열려?
+    - [중국불교사](subject) 수업은 어디 강의실에서 해?
+    - [공학경제](subject) 수업 어디서 해?
+    - [중국영화](subject) 강의실 위치 알려줘
+    - [2D그래픽디자인실습](subject) 수업은 몇 호에서 해?
+    - [조선시대사](subject) 강의는 어디서 열려?
+    - [3D역사파노라마](subject) 강의실 위치 알려줘
+    - [개별연구(반도체 나노결정 기반 적외선 광센서 전자소자 연구)](subject) 강의실 위치 알려줘
+    - [환경세미나캡스톤디자인](subject) 강의는 어디서 열려?
+    - [건물유틸리티및방재시스템](subject) 수업 강의실 좀 알려줘
+    - [한국지리](subject) 강의는 어디서 열려?
+    - 강의 [텍스트마이닝의비즈니스응용](subject) 어디서 열려?
+    - [원격교육론](subject) 수업 듣는 강의실 알려줄래?
+    - [고급의생명공학연구(캡스톤디자인)](subject) 수업은 어디 강의실에서 해?
+    - 강의실 위치 [인공지능입문](subject) 좀 알려줄래?
+    - [로컬크리에이터](subject) 수업 어디서 들어?
+    - [고체물리학1](subject) 수업 장소 어디야?
+    - 어디서 [광고와브랜드커뮤니케이션전략입문](subject) 수업 듣지?
+    - [미세먼지과학](subject) 수업 어디서 들어?
+    - [수학과통계의이해](subject) 수업 강의실 좀 알려줘
+    - [공개SW프로젝트](subject) 수업 강의실 좀 알려줘
+    - 수업 [바이오메디컬이동현상](subject) 어디서 들어?
+    - [생명과학캡스톤디자인1](subject) 수업 듣는 강의실 알려줄래?
+    - [예술하는AI-기술이묻고예술이답하다](subject) 수업 듣는 강의실 알려줄래?
+    - [고분자화학](subject) 강의는 어디서 열려?
+    - [고체화학](subject) 수업 어디서 해?
+    - 수업 [외국인을위한대학글쓰기](subject) 어디서 들어?
+    - [소프트웨어공학](subject) 강의실 어디야?
+    - [개별연구(첨단 바이오 치료기술 연구)](subject) 수업은 어디 강의실에서 해?
+    - 어디서 [문예비평교육론](subject) 수업 듣지?
+    - [실내악(민속음악)1](subject) 수업 듣는 강의실 알려줄래?
+    - [EnglishThroughDrama](subject) 수업 어디서 해?
+    - [종교교육론](subject) 강의는 어디서 열려?
+    - [중급회계1](subject) 강의는 어디서 열려?
+    - [기계제도](subject) 수업 어디서 해?
+    - [성리학과양명학](subject) 강의실 위치 알려줘
+    - [미래기술문명사회에서 호모루덴스들의 놀이여행](subject) 수업은 어디 강의실에서 해?
+    - [면역학](subject) 수업 들으려면 어디 가야 해?
+    - [민법총칙](subject) 수업은 몇 호에서 해?
+    - [공감의리더십](subject) 수업은 몇 호에서 해?
+    - [자아와명상1](subject) 수업 어디서 하지?
+
+- intent: ask_graduation_requirement
+  examples: |
+    - [국어국문학전공](department) 졸업기준이 뭐야?
+    - [융합에너지신소재공학과](department) 졸업하려면 뭐가 필요해?
+    - [건축공학부](department) 졸업요건 좀 알려줄래?
+    - [수학과](department) 졸업요건 알려줘
+    - [경제학과](department) 졸업 기준 알려줘
+    - [국제통상학과](department) 졸업요건 좀 알려줄래?
+    - [교육학과](department) 졸업하려면 뭐가 필요해?
+    - [국어국문학전공](department) 졸업요건 좀 알려줄래?
+    - [한국음악과](department) 졸업 기준 알려줘
+    - [통계학과](department) 졸업기준이 뭐야?
+    - [수학교육과](department) 졸업기준이 뭐야?
+    - [전자전기공학부](department) 졸업기준이 뭐야?
+    - [문화재학과](department) 졸업요건 알려줘
+    - [정보통신공학과](department) 졸업 기준 알려줘
+    - [식품산업관리학과](department) 졸업요건 좀 알려줄래?
+    - [건설환경공학과](department) 졸업기준이 뭐야?
+    - [약학과](department) 졸업 기준 알려줘
+    - [경영학과](department) 졸업기준이 뭐야?
+    - [국어교육과](department) 졸업 조건이 어떻게 돼?
+    - [생명과학과](department) 졸업 조건이 어떻게 돼?
+    - [기계로봇에너지공학과](department) 졸업 기준 알려줘
+    - [한국음악과](department) 졸업 조건이 어떻게 돼?
+    - [국제통상학과](department) 졸업 조건이 어떻게 돼?
+    - [물리반도체과학부](department) 졸업하려면 뭐가 필요해?
+    - [화공생물공학과](department) 졸업하려면 뭐가 필요해?
+    - [영화영상학과](department) 졸업요건 좀 알려줄래?
+    - [수학과](department) 졸업 기준 알려줘
+    - [사회학전공](department) 졸업하려면 뭐가 필요해?
+    - [중어중문학과](department) 졸업요건 알려줘
+    - [글로벌무역학과](department) 졸업기준이 뭐야?
+    - [수학교육과](department) 졸업요건 알려줘
+    - [불교학부](department) 졸업기준이 뭐야?
+    - [통계학과](department) 졸업요건 좀 알려줄래?
+    - [영어통번역학전공](department) 졸업 조건이 어떻게 돼?
+    - [연극학부](department) 졸업 조건이 어떻게 돼?
+    - [사회복지학과](department) 졸업기준이 뭐야?
+    - [화학과](department) 졸업요건 좀 알려줄래?
+    - [북한학전공](department) 졸업 조건이 어떻게 돼?
+    - [문화재학과](department) 졸업요건 좀 알려줄래?
+    - [사회복지상담학과](department) 졸업요건 알려줘
+    - [역사교육과](department) 졸업 기준 알려줘
+    - [행정학전공](department) 졸업 조건이 어떻게 돼?
+    - [연극학부](department) 졸업요건 좀 알려줄래?
+    - [광고홍보학부](department) 졸업기준이 뭐야?
+    - [국어국문학전공](department) 졸업하려면 뭐가 필요해?
+    - [멀티미디어공학과](department) 졸업하려면 뭐가 필요해?
+    - [수학교육과](department) 졸업요건 좀 알려줄래?
+    - [법학과](department) 졸업요건 알려줘
+    - [글로벌무역학과](department) 졸업하려면 뭐가 필요해?
+    - [경영정보학과](department) 졸업요건 좀 알려줄래?
+    - [북한학전공](department) 졸업 기준 알려줘
+    - [식품산업관리학과](department) 졸업하려면 뭐가 필요해?
+    - [국어국문학전공](department) 졸업 기준 알려줘
+    - [경영정보학과](department) 졸업기준이 뭐야?
+    - [수학과](department) 졸업요건 좀 알려줄래?
+    - [화학과](department) 졸업기준이 뭐야?
+    - [국어교육과](department) 졸업하려면 뭐가 필요해?
+    - [통계학과](department) 졸업 조건이 어떻게 돼?
+    - [영어문학전공](department) 졸업요건 좀 알려줄래?
+    - [일본학과](department) 졸업기준이 뭐야?
+    - [멀티미디어공학과](department) 졸업요건 좀 알려줄래?
+    - [교육학과](department) 졸업 기준 알려줘
+    - [중어중문학과](department) 졸업기준이 뭐야?
+    - [가정교육과](department) 졸업요건 알려줘
+    - [사회과](department) 졸업 조건이 어떻게 돼?
+    - [행정학전공](department) 졸업요건 알려줘
+    - [전자전기공학부](department) 졸업요건 좀 알려줄래?
+    - [바이오환경과학과](department) 졸업요건 좀 알려줄래?
+    - [화학과](department) 졸업 조건이 어떻게 돼?
+    - [경제학과](department) 졸업기준이 뭐야?
+    - [글로벌무역학과](department) 졸업요건 좀 알려줄래?
+    - [의생명공학과](department) 졸업 기준 알려줘
+    - [연극학부](department) 졸업하려면 뭐가 필요해?
+    - [산업시스템공학과](department) 졸업요건 알려줘
+    - [체육교육과](department) 졸업하려면 뭐가 필요해?
+    - [식품산업관리학과](department) 졸업 조건이 어떻게 돼?
+    - [한국화전공](department) 졸업요건 좀 알려줄래?
+    - [건축공학부](department) 졸업기준이 뭐야?
+    - [융합보안학과](department) 졸업요건 알려줘
+    - [화공생물공학과](department) 졸업기준이 뭐야?
+    - [식품생명공학과](department) 졸업 기준 알려줘
+    - [중어중문학과](department) 졸업하려면 뭐가 필요해?
+    - [기계로봇에너지공학과](department) 졸업요건 알려줘
+    - [약학과](department) 졸업 조건이 어떻게 돼?
+    - [연극학부](department) 졸업기준이 뭐야?
+    - [건축학전공](department) 졸업 조건이 어떻게 돼?
+    - [교육학과](department) 졸업 조건이 어떻게 돼?
+    - [전자전기공학부](department) 졸업요건 알려줘
+    - [회계학과](department) 졸업 기준 알려줘
+    - [철학과](department) 졸업요건 알려줘
+    - [스포츠문화학과](department) 졸업요건 좀 알려줄래?
+    - [통계학과](department) 졸업요건 알려줘
+    - [건축공학부](department) 졸업 조건이 어떻게 돼?
+    - [융합보안학과](department) 졸업 기준 알려줘
+    - [융합에너지신소재공학과](department) 졸업요건 좀 알려줄래?
+    - [사회복지상담학과](department) 졸업 기준 알려줘
+    - [바이오환경과학과](department) 졸업요건 알려줘
+    - [영어문학전공](department) 졸업요건 알려줘
+    - [기계로봇에너지공학과](department) 졸업 조건이 어떻게 돼?
+
+- intent: ask_subject_info
+  examples: |
+    - [캡스톤디자인1](subject) 은 뭐하는 과목이야?
+    - [운영체제](subject)의 정보 알려줘
+    - [컴파일러](subject)는 어떤 수업이야?
+    - [회로이론](subject)에 대해 설명해줘
+    - [자료구조](subject) 과목 설명해줘
+- intent: greet
+  examples: |
+      - hi
+      - hello
+      - 안녕
+      - 안녕하세요
+    
+
+- intent: ask_library_seat
+  examples: |
+      - [IC Zone](LibNAME) 자리 얼마나 남았어?
+      - [보덕열람실](LibNAME) 좌석 현황 알려줘
+      - [제2열람실](LibNAME) 남은 좌석 알려줄래?
+      - [세스코열람실](LibNAME)에 자리 남아 있어?
+      - [IF Zone](LibNAME) 자리 몇 개 있어?
+      - [IM Zone](LibNAME) 좌석 현황 좀 알려줘
+      - [제3열람실](LibNAME) 좌석 얼마나 있어?
+
+- intent: ask_meal
+  examples: |
+    - [오늘](date) [상록원 1층](place) 밥 뭐야?
+    - [상록원 2층](place) [오늘](date) 식단 알려줘
+    - [6월 23일](date)에 [상록원 1층](place) 뭐 나와?
+    - [6월 24일](date) [상록원 3층](place) 메뉴 알려줘
+    - [오늘](date) [상록원 2층](place) 점심 뭐야?
+    - [6월 18일](date) [상록원 1층](place) 밥
+
+
+
+- intent: ask_academic_calendar
+  examples: |
+    - [개강](schedule)은 언제야?
+    - [개학](schedule) 날짜 알려줘
+    - [수강정정](schedule)은 언제부터야?
+    - [휴학](schedule) 신청 언제 가능해?
+    - [휴학신청](schedule) 기간 좀 알려줘
+    - [외국어 시험](schedule)은 언제야?
+    - [학점포기](schedule)는 언제까지 가능해?
+    - [포기](schedule) 신청 마감일이 언제야?
+    - [OT](schedule) 일정 좀 알려줘
+    - [오티](schedule) 언제야?
+    - [학위청구논문](schedule) 제출 언제까지야?
+    - [드랍](schedule) 언제 가능해?
+    - [수강신청 포기](schedule)는 언제까지야?
+    - [복수전공 포기](schedule)는 언제야?
+    - [복수전공 신청](schedule) 기간이 궁금해
+    - [조기졸업](schedule) 신청 기간 알려줘
+    - [다전공 포기](schedule)는 언제야?
+    - [다전공 신청](schedule) 기간이 궁금해
+    - [등산](schedule) 대회 언제 열려?
+    - [중간고사](schedule)는 며칠이야?
+    - [전공신청](schedule) 일정 좀
+    - [학점교류](schedule) 신청 언제야?
+    - [재입학](schedule) 신청 기간이 궁금해
+    - [계절학기](schedule) 수강신청 기간 알려줘
+    - [졸업논문](schedule) 언제 제출해야 돼?
+    - [대체강좌](schedule) 접수일 알려줘
+    - [교육봉사](schedule) 확인서 언제 내야 해?
+    - [전과 신청](schedule) 기간은?
+    - [졸업연기](schedule) 언제 신청해?
+    - [마이크로디그리](schedule) 신청일은?
+    - [성적 입력](schedule)은 언제야?
+    - [장학신청](schedule)은 언제부터야?
+    - [기말고사](schedule) 일정 알려줘
+    - [보강](schedule)은 언제 진행돼?
+    - [학석사 연계](schedule) 신청 기간이 어떻게 돼?
+    - [복학](schedule) 신청 언제야?
+    - [최종 논문](schedule) 마감일 알려줘
+    - [영어성적 제출](schedule)은 언제야?
+    - [수강신청](schedule) 날짜 좀 알려줘
+    - [대학원 수강신청](schedule)은 언제야?
+    - [시험 접수](schedule)는 언제부터야?
+    - [교원자격](schedule) 신청일 알려줘
+    - [대학원 OT](schedule) 일정 좀
+    - [학위수여식](schedule)은 언제야?
+    - [등록금](schedule) 납부 기간 알려줘
+    - [현장실습](schedule) 동의서 언제 제출해?
+    - [입학식](schedule)은 언제 열려?
+
+- intent: inform_entrance_year
+  examples: |
+    - [2024](entrance_year)
+    - 나는 [2025](entrance_year) 입학했어
+    - [2023](entrance_year) 학번이야
+    
+
+- intent: provide_professor_name
+  examples: |
+    - [이영의](professor) 교수님
+    - 담당 교수는 [이영의](professor)입니다
+    - [박에이미](professor) 교수님
+    - [박에이미](professor) 강의요
+    - [김성중](professor)이 수업해요
+    - 수업 들은 교수님은 [김성중](professor)입니다
+    - [박판식](professor)이 수업해요
+    - [박판식](professor)
+    - 교수는 [정환국](professor)이에요
+    - [정환국](professor) 수업 듣고 있어요
+    - [김성연](professor) 수업이요
+    - [김성연](professor)이 수업해요
+    - 교수는 [황종연](professor)이에요
+    - 수업 교수님은 [황종연](professor)이에요
+    - [신은화](professor)
+    - [신은화](professor) 강의요
+    - [김광식](professor) 수업 듣고 있어요
+    - 교수는 [김광식](professor)이에요
+    - 수업 교수님은 [고영섭](professor)이에요
+    - [고영섭](professor)
+    - [하정수](professor)이 수업해요
+    - 수업 교수님은 [하정수](professor)이에요
+    - [이태영](professor)
+    - [이태영](professor) 강의요
+    - [김성주](professor) 수업이요
+    - 교수는 [김성주](professor)이에요
+    - [김문선](professor) 강의요
+    - 수업 교수님은 [김문선](professor)이에요
+    - [홍혜진](professor) 교수님
+    - [홍혜진](professor)이 수업해요
+    - [김양우](professor)
+    - [박은찬](professor)
+    - [김웅섭](professor) 
+    - [이상현](professor)
+    - [강기선](professor)
+    - [윤석호](professor)
+    - [김경혜](professor)
+    - [박판식](professor)
+    - [이형열](professor)
+    - [정현천](professor)
+    - [양용선](professor)
+    - [이종국](professor)
+    - [문진영](professor)
+    - [한유주](professor)
+    - [김문선](professor)
+    - [이원우](professor)
+    - [김태석](professor)
+    - [오승익](professor)
+    - [박성호](professor)
+    - [윤성훈](professor)
+    - [김일환](professor)
+    - [정주영](professor)
+    - [김진영](professor)
+    - [전효진](professor)
+    - [김성훈](professor)
+    - [박경은](professor)
+    - [이광임](professor)
+    - [김가희](professor)
+    - [이현근](professor)
+    - [서정호](professor)
+    - [강호덕](professor)
+    - [김준석](professor)
+    - [김보람](professor)
+    - [박형준](professor)
+    - [양홍석](professor)
+    - [차상원](professor)
+    - [김미희](professor)
+    - [김찬규](professor)
+    - [정난영](professor)
+    - [신지연](professor)
+    - [이재훈](professor)
+    - [박지윤](professor)
+    - [이강만](professor)
+    - [신성현](professor)
+    - [하성란](professor)
+    - [안재욱](professor)
+    - [유병래](professor)
+    - [심성용](professor)
+    - [윤종필](professor)
+    - [공태휴](professor)
+    - [권기운](professor)
+    - [김병관](professor)
+    - [김지선](professor)
+    - [김지희](professor)
+    - [최병선](professor)
+    - [하영태](professor)
+    - [이승호](professor)
+    - [조서호](professor)
+    - [송민수](professor)
+    - [이선희](professor)
+    - [김수진](professor)
+    - [홍영길](professor)
+    - [서인범](professor)
+    - [이영호](professor)
+    - [김경덕](professor)
+    - [김수덕](professor)
+    - [김지영](professor)
+    - [김창하](professor)
+    - [홍정민](professor)
+    - [정기석](professor)
+    - [박창영](professor)
+    - [김광식](professor)
+    - [송귀채](professor)
+    - [양현희](professor)
+    - [임민중](professor)
+    - [최정은](professor)
+    - [정성희](professor)
+    - [이장욱](professor)
+    - [도윤수](professor)
+    - [전민지](professor)
+    - [박소영](professor)
+    - [전한성](professor)
+    - [김민규](professor)
+    - [김민서](professor)
+    - [윤여원](professor)
+    - [이상용](professor)
+    - [김지연](professor)
+    - [김성중](professor)
+    - [정승원](professor)
+    - [문현공](professor)
+    - [김혜연](professor)
+    - [김정훈](professor)
+    - [류송분](professor)
+    - [민태영](professor)
+    - [조형래](professor)
+    - [김성연](professor)
+    - [이이현](professor)
+    - [주기평](professor)
+    - [정민호](professor)
+    - [김진우](professor)
+    - [강문정](professor)
+    - [박에이미](professor)
+    - [홍나연](professor)
+    - [신둘연](professor)
+    - [김경래](professor)
+    - [우제선](professor)

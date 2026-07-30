@@ -1,0 +1,28 @@
+version: "3.1"
+
+stories:
+  - story: 과목 정보 요청 처리
+    steps:
+      - intent: ask_subject_info
+      - action: action_provide_subject_info
+
+  - story: 도서관 좌석 질문 처리
+    steps:
+      - intent: ask_library_seat
+      - action: action_provide_library_seat
+
+  - story: 학식 질문 처리
+    steps:
+      - intent: ask_meal
+      - action: action_provide_meal
+
+  - story: 학사일정 질문
+    steps:
+      - intent: ask_academic_calendar
+      - action: action_check_academic_calendar
+
+  - story: 과목명 중복 시 교수명 추가 확인
+    steps:
+      
+      - intent: provide_professor_name
+      - action: action_provide_classroom

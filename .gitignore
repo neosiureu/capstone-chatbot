@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.rasa/
+models/
+*.tar.gz
+venv/
+.env
+*.json
+credentials.yml
+ngrok.exe
+frontend/
+ㅇ
+venv/

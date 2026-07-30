@@ -1,0 +1,109 @@
+version: "3.1"
+
+intents:
+  - greet
+  - ask_classroom
+  - ask_graduation_requirement
+  - inform_entrance_year
+  - ask_subject_info
+  - ask_library_seat
+  - ask_meal
+  - ask_academic_calendar
+  - provide_professor_name
+
+entities:
+  - subject
+  - department
+  - entrance_year
+  - LibNAME
+  - place
+  - date
+  - schedule
+  - professor
+
+slots:
+  subject:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: subject
+
+  department:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: department
+        conditions:
+          - active_loop: graduation_requirement_form
+
+  entrance_year:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: entrance_year
+      
+
+  LibNAME:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: LibNAME
+
+  place:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: place
+
+  date:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: date
+
+  schedule:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: schedule
+  professor_name:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: professor  
+
+  last_subject:
+    type: text
+    mappings:
+      - type: custom
+
+forms:
+  graduation_requirement_form:
+    required_slots:
+      - department
+      - entrance_year
+
+actions:
+  - action_provide_classroom
+  - action_provide_graduation_requirement
+  - action_reset_entrance_year
+  - action_provide_subject_info
+  - action_provide_library_seat
+  - action_provide_meal
+  - action_check_academic_calendar
+  - action_reset_graduation_slots
+  - action_reset_professor_if_subject_changed 
+
+responses:
+  utter_ask_department:
+    - text: "어느 학과의 졸업요건이 궁금하신가요? 예: 정보통신공학과"
+
+  utter_ask_entrance_year:
+    - text: "입학년도를 알려주세요. 예: 2023"
+
+  utter_greet:
+    - text: "안녕하세요! 무엇을 도와드릴까요?"
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

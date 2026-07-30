@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rasa 챗봇</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      height: 90vh;
+    }
+    .message-container {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      flex-grow: 1;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 10px;
+      background-color: #fff;
+    }
+    .message {
+      display: inline-block;
+      max-width: 70%;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 10px;
+      position: relative;
+      clear: both;
+    }
+    .message-sent {
+      background-color: #8cb5e1;
+      color: #fff;
+      float: right;
+      text-align: left;
+    }
+    .message-received {
+      background-color: #e4e3e3;
+      color: #333;
+      float: left;
+      text-align: left;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .controls input[type="text"] {
+      width: calc(100% - 100px);
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .controls button {
+      padding: 10px 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .controls button:hover {
+      background-color: #0056b3;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 600px;
+      margin: 0 auto 15px auto;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Rasa 챗봇</h1>
+  </div>
+
+  <div class="message-container" id="chatBox"></div>
+
+  <div class="controls">
+    <input type="text" id="userInput" placeholder="메시지를 입력하세요" />
+    <button onclick="sendMessage()">보내기</button>
+  </div>
+
+  <script>
+    async function sendMessage() {
+      const input = document.getElementById("userInput");
+      const message = input.value.trim();
+      if (!message) return;
+
+      const chatBox = document.getElementById("chatBox");
+
+      // 사용자 메시지 출력
+      const userMsg = document.createElement("div");
+      userMsg.className = "message message-sent";
+      userMsg.innerText = message;
+      chatBox.appendChild(userMsg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      input.value = "";
+
+      try {
+        // ✅ EC2 퍼블릭 IP를 아래에 입력
+        const response = await fetch("http://<EC2_PUBLIC_IP>:8000/chat", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            sender: "user1",
+            message: message
+          })
+        });
+
+        const data = await response.json();
+        for (const msg of data) {
+          if (msg.text) {
+            const botMsg = document.createElement("div");
+            botMsg.className = "message message-received";
+            botMsg.innerText = msg.text;
+            chatBox.appendChild(botMsg);
+            chatBox.scrollTop = chatBox.scrollHeight;
+          }
+        }
+      } catch (err) {
+        const errorMsg = document.createElement("div");
+        errorMsg.className = "message message-received";
+        errorMsg.innerText = "❌ Rasa 서버와 연결할 수 없습니다.";
+        chatBox.appendChild(errorMsg);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    }
+
+    // Enter 키로 전송 가능하게
+    document.getElementById("userInput").addEventListener("keypress", function (e) {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>
